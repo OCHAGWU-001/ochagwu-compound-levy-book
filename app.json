@@ -1,0 +1,39 @@
+{
+ "repo": "ochagwu-compound-levy-book",
+ "name": "OCHAGWU Compound Levy Book",
+ "short": "Levy Book",
+ "pkg": "com.ochagwu.levybook",
+ "ident": "OCHAGWU.OCHAGWULevyBook",
+ "exe": "OchagwuLevyBook",
+ "color": "#0369a1",
+ "color2": "#84cc16",
+ "tag": "Generator, water, security and cleaning levies for small compounds \u2014 no more notebook arguments.",
+ "cat": "Productivity / Finance (ledger only)",
+ "feats": [
+  "Flats/rooms list with who paid / who owes",
+  "Generator litres + hours fuel-split calculator",
+  "Water, security, cleaning levies",
+  "Monthly statement you can copy to WhatsApp",
+  "Repair reserve tracker",
+  "Offline, one caretaker phone, ledger only"
+ ],
+ "fields": [
+  [
+   "flat",
+   "Flat / room",
+   "e.g. Flat 3 \u2014 Musa"
+  ],
+  [
+   "levy",
+   "Levy entry",
+   "e.g. Flat 3 paid 15000 generator December"
+  ],
+  [
+   "fuel",
+   "Fuel log",
+   "e.g. 40 litres, 6 hours, 45000 naira"
+  ]
+ ],
+ "core": "\nfunction splitFuel(totalNaira,flats){if(flats<=0)return 0;return Math.ceil(totalNaira/flats);}\nfunction levyTotals(entries){let paid=0,owed=0;for(const e of entries){const m=String(e).match(/(\\d[\\d,]*)/);const n=m?parseInt(m[1].replace(/,/g,'')):0;if(/owes|owe/i.test(e))owed+=n;else if(/paid/i.test(e))paid+=n;}return{paid,owed};}\nfunction statement(month,entries){const t=levyTotals(entries);return 'Compound Levy Statement \u2014 '+month+'\\nPaid: NGN '+t.paid.toLocaleString()+'\\nOwed: NGN '+t.owed.toLocaleString()+'\\n'+entries.join('\\n');}\n",
+ "tests": "assert.strictEqual(C.splitFuel(45000,6),7500);assert.deepStrictEqual(C.levyTotals(['Flat 3 paid 15000','Flat 2 owes 5000']),{paid:15000,owed:5000});assert.ok(C.statement('Dec',['Flat 3 paid 15000']).includes('15,000'));"
+}
