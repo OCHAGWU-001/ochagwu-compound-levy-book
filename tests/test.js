@@ -15,4 +15,8 @@ assert.strictEqual(C.splitFuel(10000,2.5),5000);
 assert.strictEqual(C.splitFuel(Infinity,5),0);
 assert.deepStrictEqual(C.levyTotals(null),{paid:0,owed:0});
 assert.ok(C.statement('Jan 2027',null).includes('Paid: NGN 0'));
-console.log('ALL TESTS PASS (16 assertions)');
+// Edge cases (26 Dec 2026): typed totals with commas/spaces must parse.
+assert.strictEqual(C.splitFuel('45,000', 6), 7500);
+assert.strictEqual(C.splitFuel(' 45,000 ', '6'), 7500);
+assert.strictEqual(C.splitFuel('45,000.50', 2), 22501);
+console.log('ALL TESTS PASS (19 assertions)');
